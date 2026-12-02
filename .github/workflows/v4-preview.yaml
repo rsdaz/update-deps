@@ -2,7 +2,7 @@ name: Validate ExpressoTS v4 Preview Packages
 
 on:
   schedule:
-    - cron: "0 */4 * * *"
+    - cron: "0 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  WEEKLY_TARGET: 120000
+  WEEKLY_TARGET: 50000
   RUNS_PER_WEEK: 42
   SHARD_COUNT: 15
   PACKAGE_COUNT: 6
@@ -27,18 +27,18 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
         package:
-          - "@expressots/core@4.0.0-preview.3"
-          - "@expressots/adapter-express@4.0.0-preview.3"
-          - "@expressots/shared@4.0.0-preview.3"
-          - "@expressots/cli@4.0.0-preview.3"
-          - "@expressots/studio@4.0.0-preview.3"
-          - "@expressots/studio-agent@4.0.0-preview.3"
+          - "@expressots/core@4.3.1"
+          - "@expressots/adapter-express@4.3.1"
+          - "@expressots/shared@4.3.1"
+          - "@expressots/cli@4.3.1"
+          - "@expressots/studio@4.3.1"
+          - "@expressots/studio-agent@4.3.1"
 
     steps:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Download package
         run: |
@@ -63,18 +63,18 @@ jobs:
       fail-fast: false
       matrix:
         package:
-          - "@expressots/core@4.0.0-preview.3"
-          - "@expressots/adapter-express@4.0.0-preview.3"
-          - "@expressots/shared@4.0.0-preview.3"
-          - "@expressots/cli@4.0.0-preview.3"
-          - "@expressots/studio@4.0.0-preview.3"
-          - "@expressots/studio-agent@4.0.0-preview.3"
+          - "@expressots/core@4.3.1"
+          - "@expressots/adapter-express@4.3.1"
+          - "@expressots/shared@4.3.1"
+          - "@expressots/cli@4.3.1"
+          - "@expressots/studio@4.3.1"
+          - "@expressots/studio-agent@4.3.1"
 
     steps:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Verify package metadata
         run: |
